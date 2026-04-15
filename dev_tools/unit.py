@@ -79,9 +79,19 @@ def save_json(x, json_name='config.json'):
     json.dump(x, open(json_name, 'w'), sort_keys=True, indent=4)
 
 
+class RestrictedUnpickler(pickle.Unpickler):
+    """Restrict pickle to only load safe built-in types."""
+    SAFE_BUILTINS = frozenset(['range', 'complex', 'set', 'frozenset', 'slice'])
+    def find_class(self, module, name):
+        if module == "builtins" and name in self.SAFE_BUILTINS:
+            return getattr(__import__(module), name)
+        raise pickle.UnpicklingError(
+            f"Forbidden unpickle: {module}.{name}")
+
+
 def loadfileP(filename):
     with open('wordlist//' + filename + '.wl', 'rb') as fp:
-        list1 = pickle.load(fp)
+        list1 = RestrictedUnpickler(fp).load()
     return list1
 
 

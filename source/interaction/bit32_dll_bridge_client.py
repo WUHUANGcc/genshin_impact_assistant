@@ -1,5 +1,5 @@
 from socket import *
-import threading, time, os
+import threading, time, os, subprocess
 
 """
 如何配置DM后台操作
@@ -56,7 +56,7 @@ class TimeoutTimer(Timer):
 def start_server(python_path):
     target_pyfile_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bit32_dll_bridge_server.py")
     command = f'cd "{os.path.dirname(python_path)}" && start cmd /k python.exe "{target_pyfile_path}"'.replace(r"\\", "/").replace("\\", "/").replace('"', '"')
-    os.system(f"{command}")
+    subprocess.run(command, shell=True)
     print("waiting for connection")
     time.sleep(5)
     # print("run this command in an admin powershell\n", command)
