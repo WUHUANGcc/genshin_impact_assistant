@@ -1,3 +1,4 @@
+# Python >= 3.7.6 is required (see pgpl.yaml for launcher configuration)
 # TODO: Update with exact module version
 numpy
 torch
