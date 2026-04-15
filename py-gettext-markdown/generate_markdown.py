@@ -1,4 +1,5 @@
 from util import *
+import subprocess
 
 class GenerateMarkdown():
     def __init__(self, folder_path, LANG) -> None:
@@ -9,17 +10,16 @@ class GenerateMarkdown():
         po_file_path = os.path.abspath(po_file_path)
         mo_file_path = os.path.splitext(po_file_path)[0] + '.mo'
         print(f"complite po file:{po_file_path}")
-        exec_cmd(fr"python msgfmt.py -o {mo_file_path} {po_file_path}")
+        subprocess.run(['python', 'msgfmt.py', '-o', mo_file_path, po_file_path])
 
     def run(self):
-        command_head = "python"
         self.compile_po_file(rf"{self.folder_path}/markdown_i18n/locale/{self.LANG}/LC_MESSAGES/{self.LANG}.po")
         for root, dirs, files in os.walk(f"{self.folder_path}\\base"):
             for f in files:
                 if f.split('.')[-1] == 'pygettext':
-                    command = os.path.join(root, f)
-                    print(f'{command_head} {command} {self.LANG}')
-                    os.system(f'{command_head} {command} {self.LANG}')
+                    script_path = os.path.join(root, f)
+                    print(f'python {script_path} {self.LANG}')
+                    subprocess.run(['python', script_path, self.LANG])
 
 if __name__ == "__main__":
     rf = GenerateMarkdown(r"md_test", "en_US")

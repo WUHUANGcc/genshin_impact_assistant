@@ -18,12 +18,12 @@ status = True
 global first_run
 first_run = False
 def get_branch_commit_id():
-    res = subprocess.Popen('git rev-parse --short HEAD', shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+    res = subprocess.Popen(['git', 'rev-parse', '--short', 'HEAD'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                            stderr=subprocess.PIPE)
     res.wait()
     commit_id = res.stdout.read().decode('utf8').replace('\n', '')
 
-    res = subprocess.Popen('git symbolic-ref --short -q HEAD', shell=True, stdin=subprocess.PIPE,
+    res = subprocess.Popen(['git', 'symbolic-ref', '--short', '-q', 'HEAD'], stdin=subprocess.PIPE,
                            stdout=subprocess.PIPE,
                            stderr=subprocess.PIPE)
     res.wait()
@@ -77,4 +77,4 @@ def session_check_thread():
         time.sleep(0.1)'''
 
 if __name__ == '__main__':
-    platform.tornado.start_server(main, auto_open_webbrowser=True, debug=True)
+    platform.tornado.start_server(main, auto_open_webbrowser=True, debug=False)
